@@ -66,7 +66,7 @@ The dark blurs in the sky are floating splats in the capture, not rendering erro
 
 Requires Node.js 20+ and a browser with WebGL 2 on a GPU.
 
-1. **Install**: `git clone https://github.com/xgrids/lcc-playable.git && cd lcc-playable && npm install && npm run setup`. Setup downloads the LCC Web SDK from XGRIDS' official download server (sha256-checked) and headless Chromium (about 150 MB) for checks.
+1. **Install**: `git clone https://github.com/xgrids/lcc-playable.git && cd lcc-playable && npm install && npm run setup`. `npm install` installs the LCC Web SDK (`@xgrids-sdk/lcc-sdk-three` from npm); setup installs headless Chromium (about 150 MB) for checks.
 2. **Add a scene** you may use (see [Scene data](#scene-data)): `npm run scene -- add ~/Downloads/<scene>.zip --name myscene`.
 3. **Ask your agent** in this folder, for example: *"Make an exploration game in myscene with five hidden objects near the landmarks."*
 4. **Play**: `npm run dev`, then open http://localhost:8091/. The page lists every game and example. Add `?debug` to a game's URL for fps and position.
@@ -116,7 +116,7 @@ lcc-playable reads `.lcc2` scenes, with or without a collision mesh (`.ply`). Sc
 
 | Component | Source | License | In this repo |
 |-|-|-|-|
-| LCC Web SDK 0.6.4 (closed source) | [xgrids.com](https://www.xgrids.com/us/support/download/lcc-for-web), via `npm run setup`; version and upgrades: [docs/lcc-sdk.md](docs/lcc-sdk.md) | XGRIDS terms; may be redistributed inside your game | No |
+| LCC Web SDK 0.6.8 (closed source) | npm `@xgrids-sdk/lcc-sdk-three`; version and upgrades: [docs/lcc-sdk.md](docs/lcc-sdk.md) | XGRIDS terms; may be redistributed inside your game | No (npm) |
 | LCC2 data organization format | [LCC2 White Paper](https://github.com/xgrids/LCC2Whitepaper); lcc-playable reads `.lcc2`, `.sog` and PLY files itself | LCC2 White Paper license (attribution, see below) | Reader code only |
 | Sample scene data | XGRIDS developer site (login required) | Testing only, no commercial use | No |
 | three.js | npm | MIT | No (npm) |

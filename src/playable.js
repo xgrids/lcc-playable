@@ -1,6 +1,6 @@
 // createPlayable: one call that sets up everything a game on an LCC scene needs.
 import * as THREE from 'three';
-import { LCCRender } from '@xgrids/lcc-sdk-three';
+import { LCCRender } from '@xgrids-sdk/lcc-sdk-three';
 import { loadGeometry } from './geometry/load.js';
 import { Input } from './input.js';
 import { UI } from './ui.js';

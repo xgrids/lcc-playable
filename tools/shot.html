@@ -5,14 +5,14 @@
 <title>lcc-playable shot</title>
 <style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
 <script type="importmap">
-{ "imports": { "three": "/node_modules/three/build/three.module.js", "@xgrids/lcc-sdk-three": "/vendor/lcc-web-sdk/lcc-sdk-three.js" } }
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "@xgrids-sdk/lcc-sdk-three": "/node_modules/@xgrids-sdk/lcc-sdk-three/dist/lcc-sdk-three.js" } }
 </script>
 </head>
 <body>
 <script type="module">
 // Opened by `npm run scene -- shot`. ?data=<.lcc2 URL>&w=&h=  Exposes window.shot.
 import * as THREE from 'three';
-import { LCCRender } from '@xgrids/lcc-sdk-three';
+import { LCCRender } from '@xgrids-sdk/lcc-sdk-three';
 const q = new URLSearchParams(location.search);
 const W = +q.get('w') || 1280, H = +q.get('h') || 720;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });

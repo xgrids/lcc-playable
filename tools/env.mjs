@@ -5,8 +5,8 @@ import { readdirSync, existsSync } from 'node:fs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SCENES = resolve(process.env.LCC_SCENES || join(ROOT, 'scenes'));
-export const SDK_DIR = join(ROOT, 'vendor/lcc-web-sdk');
-export const SDK_FILE = join(SDK_DIR, 'lcc-sdk-three.js');
+export const SDK_DIR = join(ROOT, 'node_modules/@xgrids-sdk/lcc-sdk-three');
+export const SDK_FILE = join(SDK_DIR, 'dist/lcc-sdk-three.js');
 export const PORT = +(process.env.PORT || 8091);
 
 export const SAMPLE_DATA_PAGES = [

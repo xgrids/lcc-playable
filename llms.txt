@@ -11,7 +11,7 @@ Start with AGENTS.md: workflow, rules, and the scene CLI. Coordinates are Z up, 
 - [docs/performance.md](docs/performance.md): measured fps and memory, quality/cache knobs, what costs frames
 - [docs/get-scenes.md](docs/get-scenes.md): getting a scene (own export or XGRIDS sample) and importing it
 - [docs/scene-data.md](docs/scene-data.md): what a playable scene needs; `scene info` checks it
-- [docs/lcc-sdk.md](docs/lcc-sdk.md): LCC Web SDK version (0.6.4, official closed-source release) and upgrading
+- [docs/lcc-sdk.md](docs/lcc-sdk.md): LCC Web SDK version (0.6.8, npm `@xgrids-sdk/lcc-sdk-three`) and upgrading
 - [src/index.d.ts](src/index.d.ts), [src/kit/index.d.ts](src/kit/index.d.ts): type declarations (core `lcc-playable`, gameplay helpers `lcc-playable/kit`)
 - [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md)
 
@@ -22,7 +22,7 @@ Start with AGENTS.md: workflow, rules, and the scene CLI. Coordinates are Z up, 
 - [examples/flight/main.js](examples/flight/main.js): toon plane through rings over the scene
 
 ## Commands
-- `npm run setup`: download the LCC Web SDK and headless Chromium
+- `npm run setup`: install headless Chromium (the LCC Web SDK comes from `npm install`)
 - `npm run scene -- <list|add|info|route|regions|at|path|plot|shot|coverage|prep> ...`: inspect scenes (JSON)
 - `npm run new -- <id> --from <example> --scene <name>`: new game in games/<id>
 - `npm run check -- games/<id> [--auto]`: headless check, screenshots, autopilot round

@@ -4,8 +4,8 @@ Copyright 2026 XGRIDS
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 NOT included in this repository and NOT covered by the Apache-2.0 license:
-- LCC Web SDK. `npm run setup` downloads it from the XGRIDS website. It is
-  subject to the XGRIDS terms. `npm run build` copies it into the build output.
+- LCC Web SDK (`@xgrids-sdk/lcc-sdk-three` from npm). It is subject to the
+  XGRIDS terms. `npm run build` copies it into the build output.
 - XGRIDS sample scene data (https://developer.xgrids.com/#/download?page=sampledata).
   Downloading requires a login. It may be used for testing and evaluation only and
   is not licensed for commercial use.

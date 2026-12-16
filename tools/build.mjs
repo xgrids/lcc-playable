@@ -14,7 +14,7 @@ import { build } from 'esbuild';
 import { cp, mkdir, readFile, writeFile, rm, stat, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve, relative, isAbsolute } from 'node:path';
-import { ROOT, SCENES, SDK_FILE, PORT, resolveScene } from './env.mjs';
+import { ROOT, SCENES, SDK_DIR, SDK_FILE, PORT, resolveScene } from './env.mjs';
 import { computeGeometry, writePrep } from '../src/geometry/node.js';
 import { browserSplatGeometry } from './splatgeo.mjs';
 
@@ -26,7 +26,7 @@ const fail = (m) => { console.error(m); process.exit(1); };
 const USAGE = 'usage: npm run build -- games/<id> [--out dist/<id>] [--scene-url <url-of-.lcc2>] [--no-scene]';
 if (args.includes('--help') || args.includes('-h')) { console.log(USAGE); process.exit(0); }
 if (!target) fail(USAGE);
-if (!existsSync(SDK_FILE)) fail('LCC Web SDK missing: run `npm run setup`');
+if (!existsSync(SDK_FILE)) fail('LCC Web SDK missing: run `npm install`');
 const src = resolve(target), id = src.split(/[\\/]/).filter(Boolean).pop();
 if (!existsSync(join(src, 'main.js'))) fail(`${src}/main.js not found`);
 const out = resolve(opt('--out') || join(ROOT, 'dist', id));
@@ -42,7 +42,7 @@ const t0 = Date.now();
 const alias = {
   'lcc-playable/kit': join(ROOT, 'src/kit/index.js'),
   'lcc-playable': join(ROOT, 'src/index.js'),
-  '@xgrids/lcc-sdk-three': SDK_FILE,
+  '@xgrids-sdk/lcc-sdk-three': SDK_FILE,
 };
 const common = { bundle: true, format: 'esm', target: 'es2022', minify: true, legalComments: 'none', alias, logLevel: 'error', supported: { 'top-level-await': true } };
 // game: physics.js is a dynamic import -> its own chunk, only downloaded by games that use physics
@@ -86,7 +86,8 @@ const lic = async (f) => { try { return await readFile(f, 'utf8'); } catch { ret
 await writeFile(join(out, 'THIRD_PARTY_NOTICES.txt'), [
   'This game was built with lcc-playable (Apache-2.0).',
   'It bundles the following third-party software and assets.\n',
-  '== LCC Web SDK (XGRIDS) ==\nProprietary; subject to the XGRIDS terms: https://www.xgrids.com/us/support/download/lcc-for-web\nRedistribution as part of this game is permitted by XGRIDS.\n',
+  '== LCC Web SDK (XGRIDS) ==\nProprietary; subject to the XGRIDS terms (https://www.xgrids.com/us/support/download/lcc-for-web).\nRedistribution as part of this game is permitted by XGRIDS.\n' + await lic(join(SDK_DIR, 'LICENSE.txt')),
+  '== LCC Web SDK third-party notices ==\n' + await lic(join(SDK_DIR, 'THIRD-PARTY-NOTICES.txt')),
   '== LCC2 Data Organization Format (XGRIDS) ==\nData Organization Format originated from XGRIDS. This game reads scene data in the LCC2 Data Organization Format, which it uses and distributes under authorization from XGRIDS pursuant to the LCC2 White Paper (https://github.com/xgrids/LCC2Whitepaper). XGRIDS and its affiliates own and retain all intellectual property and other rights in the Data Organization Format. Without the prior written consent of XGRIDS, the Data Organization Format may not be used for training or fine-tuning any artificial intelligence model that competes, directly or indirectly, with XGRIDS products or services.\n',
   '== three.js (MIT) ==\n' + await lic(join(ROOT, 'node_modules/three/LICENSE')),
   '== @dimforge/rapier3d-compat (Apache-2.0) ==\n' + await lic(join(ROOT, 'node_modules/@dimforge/rapier3d-compat/LICENSE')),

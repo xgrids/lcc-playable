@@ -1,30 +1,31 @@
 # LCC Web SDK version
 
-lcc-playable renders scenes with the **LCC Web SDK** from XGRIDS. The SDK is closed source and is not in this
-repository. `npm run setup` downloads it from the XGRIDS download server and puts `lcc-sdk-three.js` and its type
-declarations into `vendor/lcc-web-sdk/` (git-ignored).
+lcc-playable renders scenes with the **LCC Web SDK** from XGRIDS. The SDK is closed source and is installed from npm
+as the dependency `@xgrids-sdk/lcc-sdk-three` (`npm install`; pinned in `package.json`). Its code and type
+declarations are in `node_modules/@xgrids-sdk/lcc-sdk-three/dist/`; the package also carries `LICENSE.txt` and
+`THIRD-PARTY-NOTICES.txt`.
 
 | | |
 |-|-|
-| Version | **0.6.4** (pinned in `tools/setup.mjs`, written to `vendor/lcc-web-sdk/VERSION`) |
-| Source | the official release, https://www.xgrids.com/us/support/download/lcc-for-web |
-| Check | sha256 of the zip; setup stops on a mismatch |
-| Terms | XGRIDS terms. The SDK may be redistributed inside your game (`npm run build` includes it). |
-
-Without network access to the download server, download the same version from the page above and put
-`sdk/lcc-sdk-three.js` from the zip into `vendor/lcc-web-sdk/`. Other versions are not tested.
+| Version | **0.6.8** (pinned in `package.json`) |
+| Source | npm: `@xgrids-sdk/lcc-sdk-three` |
+| Check | `npm install` verifies the package integrity from `package-lock.json` |
+| Terms | XGRIDS terms (`LICENSE.txt` in the package). The SDK may be redistributed inside your game (`npm run build` includes it and writes its license and notices to `THIRD_PARTY_NOTICES.txt`). |
 
 ## What lcc-playable uses
 
 - `LCCRender.load({camera, scene, renderer, renderLib, canvas, dataPath, appKey, useEnv, useIndexDB, loadingEffect,
-  maxSplats, pixelRatio, maxHostCacheSize, maxGpuCacheSize, ...})`, `LCCRender.update()`, `LCCRender.unload()`,
+  maxHostCacheSize, maxGpuCacheSize, ...})`, `LCCRender.update()`, `LCCRender.unload()`,
   `LCCRender.dispose()`.
 - On the loaded scene: `setMaxSplats`, `setLodAutoLevelUp`, `checkFrameStable`, `intersectsRayFromOriginExt`
   (collision rays), `raycastFromOrigin` (splat rays).
 
 Not used: the clip calls (`setClipBox`, `setClipPrism`, `setClipPlane`). In 0.6.4 tests on the Stanford sample, any
 box or prism also removed the environment (sky) splats, and planes along Z cut either the whole scene or nothing, so
-they could not remove floating splats above a scene. For dark blobs in the sky, use `sky: 'plain'` (docs/api.md).
+they could not remove floating splats above a scene (not re-tested on 0.6.8). For dark blobs in the sky, use
+`sky: 'plain'` (docs/api.md). Also not used (new in 0.6.8): loading/shader effects (`loadingEffect` object form,
+`SplatShaderEffect`, `registerEffect`, `startEffect`) and the LOD selection options `setLodSelectMode`,
+`setMinSplats`.
 
 Everything else (ground, walkability, collision for scenes without a mesh, cameras, physics) is lcc-playable's own code
 and reads the scene files directly. Issues found in 0.6.4 and reported to XGRIDS are worked around in that code; when
@@ -41,14 +42,14 @@ loading screen (`src/ui.js`), and the build writes the other notices to `THIRD_P
 
 ## Upgrading
 
-lcc-playable follows the official SDK releases. To move to a new version:
+lcc-playable follows the published SDK releases. To move to a new version:
 
-1. In `tools/setup.mjs`, set `version`, `url` and `sha256` of the new zip (`sha256sum LCC-Web-<version>.zip`).
-2. `npm run setup -- --force`.
-3. Read the SDK's release notes and `vendor/lcc-web-sdk/lcc-sdk-three.d.ts` for changes to the calls listed above.
-4. `npm run lint && npm run typecheck && npm test`, then run the four examples with `npm run check -- games/<id> --auto`
+1. `npm install --save-exact @xgrids-sdk/lcc-sdk-three@<version>` (updates `package.json` and `package-lock.json`).
+2. Read the SDK's release notes and `node_modules/@xgrids-sdk/lcc-sdk-three/dist/lcc-sdk-three.d.ts` for changes to
+   the calls listed above.
+3. `npm run lint && npm run typecheck && npm test`, then run the four examples with `npm run check -- games/<id> --auto`
    on a scene with a collision mesh and on one without (see [CONTRIBUTING.md](../CONTRIBUTING.md)), and one build with
    `npm run check -- dist/<id> --dist --auto`.
-5. Update the version in this page and add a `CHANGELOG.md` entry.
+4. Update the version in this page and add a `CHANGELOG.md` entry.
 
 Games you already built keep the SDK version they were built with; rebuild them to update.

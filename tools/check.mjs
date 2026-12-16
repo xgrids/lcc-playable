@@ -30,7 +30,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const target = args.find((a, i) => !a.startsWith('--') && !(args[i - 1] || '').startsWith('--')) || args[0];
 if (args.includes('--help') || args.includes('-h')) { const src = await (await import('node:fs/promises')).readFile(new URL(import.meta.url), 'utf8'); console.log(src.split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 if (!target || target.startsWith('--')) { console.error('usage: npm run check -- games/<id> [--auto]'); process.exit(1); }
-if (!existsSync(SDK_FILE)) { console.error('LCC Web SDK missing: run `npm run setup`'); process.exit(1); }
+if (!existsSync(SDK_FILE)) { console.error('LCC Web SDK missing: run `npm install`'); process.exit(1); }
 const AUTO = args.includes('--auto');
 const dir = resolve(target), rel = relative(ROOT, dir).replace(/\\/g, '/');
 const DIST = args.includes('--dist');

@@ -66,7 +66,7 @@ LCC Web SDK 负责把采集的场景显示出来。要在里面玩，游戏还�
 
 需要 Node.js 20 以上，以及能用显卡跑 WebGL 2 的浏览器。
 
-1. **安装**：`git clone https://github.com/xgrids/lcc-playable.git && cd lcc-playable && npm install && npm run setup`。setup 会从 XGRIDS 官方下载服务器下载 LCC Web SDK（校验 sha256），并安装用于检查的无头 Chromium（约 150 MB）。
+1. **安装**：`git clone https://github.com/xgrids/lcc-playable.git && cd lcc-playable && npm install && npm run setup`。`npm install` 会从 npm 安装 LCC Web SDK（`@xgrids-sdk/lcc-sdk-three`）；setup 会安装用于检查的无头 Chromium（约 150 MB）。
 2. **导入场景**（你有权使用的，见[场景数据](#场景数据)）：`npm run scene -- add ~/Downloads/<场景>.zip --name myscene`。
 3. **让 agent 做游戏**，在这个目录里说，例如：*「用 myscene 做一个探索游戏，在地标附近藏 5 个物品。」*
 4. **试玩**：`npm run dev`，打开 http://localhost:8091/ ，首页列出所有游戏和示例。游戏网址后加 `?debug` 可以看帧率和位置。
@@ -97,7 +97,7 @@ npm run build -- games/my-game                           # 可部署的目录 di
 
 | 组件 | 来源 | 授权 | 是否在仓库里 |
 |-|-|-|-|
-| LCC Web SDK 0.6.4（闭源） | [xgrids.com](https://www.xgrids.com/us/support/download/lcc-for-web)，`npm run setup` 下载；版本和升级见 [docs/lcc-sdk.md](docs/lcc-sdk.md) | XGRIDS 条款；可以随游戏一起分发 | 否 |
+| LCC Web SDK 0.6.8（闭源） | npm `@xgrids-sdk/lcc-sdk-three`；版本和升级见 [docs/lcc-sdk.md](docs/lcc-sdk.md) | XGRIDS 条款；可以随游戏一起分发 | 否（npm 安装） |
 | LCC2 数据组织格式 | [LCC2 白皮书](https://github.com/xgrids/LCC2Whitepaper)；lcc-playable 自己读取 `.lcc2`、`.sog` 和 PLY 文件 | LCC2 白皮书许可（需标注来源，见下） | 只有读取代码 |
 | 样例场景数据 | XGRIDS 开发者网站（需登录） | 仅限测试，不能商用 | 否 |
 | three.js | npm | MIT | 否（npm 安装） |

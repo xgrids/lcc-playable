@@ -5,7 +5,7 @@ Thanks for helping. Issues and merge requests or pull requests are welcome.
 ## Setup
 
 ```sh
-npm install && npm run setup        # LCC Web SDK + headless Chromium
+npm install && npm run setup        # npm dependencies (including the LCC Web SDK) + headless Chromium
 npm run scene -- add <scene-folder-or-zip> --name <name>   # a scene you may use for testing
 ```
 
@@ -31,7 +31,7 @@ npm run scene -- add <scene-folder-or-zip> --name <name>   # a scene you may use
 - Plain ES modules, no build step for development, no new runtime dependencies without discussion.
 - Coordinates are the scene's own: Z up, meters. Headings in radians around Z, 0 = +X.
 - Code and docs in English. Keep comments for the why.
-- Do not commit scenes, the SDK (`vendor/`) or build output. XGRIDS sample scenes are for testing only.
+- Do not commit scenes or build output. XGRIDS sample scenes are for testing only.
 
 ## Release checklist
 

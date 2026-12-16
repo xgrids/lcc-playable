@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
+    "@xgrids-sdk/lcc-sdk-three": "0.6.8",
     "three": "0.186.1"
   },
   "devDependencies": {

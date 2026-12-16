@@ -1,6 +1,4 @@
 node_modules/
-# LCC Web SDK, downloaded by `npm run setup`
-vendor/
 # Imported scenes (large; XGRIDS sample data must not be redistributed)
 scenes/*
 !scenes/README.md
