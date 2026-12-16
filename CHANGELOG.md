@@ -2,7 +2,7 @@
 
 lcc-playable follows [semantic versioning](https://semver.org/). Before 1.0, minor versions (0.x) may change the API; the stable core is listed in `docs/api.md`.
 
-## Unreleased
+## 0.3.2 (2026-12-16)
 
 Changed
 - LCC Web SDK 0.6.8 from npm (`@xgrids-sdk/lcc-sdk-three`) instead of downloading 0.6.4 with `npm run setup`. `npm install` installs the SDK; `npm run setup` now only installs headless Chromium. Builds include the SDK's `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` in `THIRD_PARTY_NOTICES.txt`.
